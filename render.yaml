@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: openclaw-gateway
+    env: node
+    plan: free
+    autoDeploy: true
+    buildCommand: npm install -g openclaw
+    startCommand: openclaw gateway run --port $PORT --allow-unconfigured
+    envVars:
+      - key: OPENCLAW_CONFIG
+        sync: false
+      - key: OPENCLAW_GATEWAY_TOKEN
+        sync: false
